@@ -4,6 +4,7 @@ const bcrypt = require('bcryptjs');
 const connectDB = require('./config/db');
 const User = require('./models/User');
 const Group = require('./models/Group');
+const Expense = require('./models/Expense');
 
 const demoUsers = [
   { name: 'Nikhil', email: 'nikhil@gmail.com' },
@@ -16,6 +17,7 @@ const DEMO_PASSWORD = 'password123';
 async function seed() {
   await connectDB();
 
+  await Expense.deleteMany({});
   await Group.deleteMany({});
   await User.deleteMany({});
 

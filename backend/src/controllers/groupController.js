@@ -1,6 +1,9 @@
 const mongoose = require('mongoose');
 const User = require('../models/User');
 const Group = require('../models/Group');
+const Expense = require('../models/Expense');
+const { calculateBalances } = require('../utils/split');
+const formatExpense = require('../utils/formatExpense');
 
 function formatGroup(group) {
   return {
@@ -57,4 +60,26 @@ async function listGroups(req, res) {
   res.json(groups.map(formatGroup));
 }
 
-module.exports = { createGroup, listGroups };
+async function getGroup(req, res) {
+  const group = req.group;
+
+  const expenses = await Expense.find({ group: group._id }).sort({ createdAt: -1, _id: -1 });
+
+  const memberIds = group.members.map((member) => member._id.toString());
+  const balances = calculateBalances(memberIds, expenses);
+
+  res.json({
+    id: group._id,
+    name: group.name,
+    createdBy: group.createdBy,
+    createdAt: group.createdAt,
+    members: group.members.map((member) => ({
+      id: member._id,
+      name: member.name,
+      balance: balances[member._id.toString()],
+    })),
+    expenses: expenses.map((expense) => formatExpense(expense, group.members)),
+  });
+}
+
+module.exports = { createGroup, listGroups, getGroup };
