@@ -280,3 +280,95 @@ h2 {
   height: 18px;
   accent-color: var(--sea);
 }
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--sea-dark);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.page section {
+  margin-top: 32px;
+}
+
+.page section h2 {
+  margin-bottom: 8px;
+}
+
+.page section .ledger {
+  margin: 0;
+}
+
+.ledger-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+}
+
+.amount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.positive {
+  color: var(--owed);
+}
+
+.negative {
+  color: var(--owes);
+}
+
+.expense-line {
+  align-items: flex-start;
+}
+
+.expense-amounts {
+  text-align: right;
+}
+
+.expense-amounts .small {
+  font-weight: 400;
+}
+
+.page .panel {
+  margin-top: 32px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field select:focus-visible {
+  outline: 3px solid rgba(14, 124, 134, 0.4);
+  outline-offset: 1px;
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
