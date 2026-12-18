@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const connectDB = require('./config/db');
 const User = require('./models/User');
+const Group = require('./models/Group');
 
 const demoUsers = [
   { name: 'Nikhil', email: 'nikhil@gmail.com' },
@@ -15,6 +16,7 @@ const DEMO_PASSWORD = 'password123';
 async function seed() {
   await connectDB();
 
+  await Group.deleteMany({});
   await User.deleteMany({});
 
   const hashedPassword = await bcrypt.hash(DEMO_PASSWORD, 10);
