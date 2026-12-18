@@ -3,6 +3,7 @@ const User = require('../models/User');
 const Group = require('../models/Group');
 const Expense = require('../models/Expense');
 const { calculateBalances } = require('../utils/split');
+const { suggestSettlements } = require('../utils/settlements');
 const formatExpense = require('../utils/formatExpense');
 
 function formatGroup(group) {
@@ -68,16 +69,19 @@ async function getGroup(req, res) {
   const memberIds = group.members.map((member) => member._id.toString());
   const balances = calculateBalances(memberIds, expenses);
 
+  const members = group.members.map((member) => ({
+    id: member._id,
+    name: member.name,
+    balance: balances[member._id.toString()],
+  }));
+
   res.json({
     id: group._id,
     name: group.name,
     createdBy: group.createdBy,
     createdAt: group.createdAt,
-    members: group.members.map((member) => ({
-      id: member._id,
-      name: member.name,
-      balance: balances[member._id.toString()],
-    })),
+    members,
+    suggestions: suggestSettlements(members),
     expenses: expenses.map((expense) => formatExpense(expense, group.members)),
   });
 }
